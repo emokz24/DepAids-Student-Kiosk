@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Two-Player Chess</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 { color: #2c3e50; }
+    .btn {
+      padding: 12px 24px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      color: white;
+    }
+    .home-btn {
+      background: #2193b0;
+    }
+    .home-btn:hover {
+      background: #17627a;
+    }
+    .chess-btn {
+      background: #27ae60;
+    }
+    .chess-btn:hover {
+      background: #1e8449;
+    }
+  </style>
+</head>
+<body>
+  <h1>Two-Player Chess</h1>
+
+  <button class="btn home-btn" onclick="goBack()">Back to Dashboard</button>
+  <button class="btn chess-btn" onclick="playChess()">Play Chess</button>
+
+  <script>
+    function goBack() {
+      window.location.href = "dashboard.html"; // ✅ back to your dashboard
+    }
+    function playChess() {
+      window.open("https://www.chess.com/play", "_blank"); // ✅ opens chess.com
+    }
+  </script>
+</body>
+</html>

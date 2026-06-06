@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DepAids Student Kiosk - Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 600px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h1 { color: #2c3e50; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #2193b0; color: white; }
+    .buttons { margin-top: 20px; }
+    button {
+      padding: 10px 20px; margin: 5px;
+      border: none; border-radius: 6px;
+      cursor: pointer; font-size: 1em;
+    }
+    .download-btn { background: #2193b0; color: white; }
+    .download-btn:hover { background: #17627a; }
+    .chess-btn { background: #27ae60; color: white; }
+    .chess-btn:hover { background: #1e8449; }
+  </style>
+</head>
+<body>
+  <div class="card" id="reportCard">
+    <h1 id="welcome"></h1>
+    <table id="gradesTable">
+      <tr>
+        <th>Subject</th><th>Grade</th><th>Status</th><th>Performance</th>
+      </tr>
+    </table>
+    <div class="buttons">
+      <button class="download-btn" onclick="downloadReport()">Download Report</button>
+      <button class="chess-btn" onclick="goToChess()">Play Chess</button>
+    </div>
+  </div>
+
+  <!-- html2canvas library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    // Load student data from login
+    let student = JSON.parse(localStorage.getItem("studentData"));
+    function loadData() {
+      if (student) {
+        document.getElementById("welcome").innerText = "Welcome, " + student.fullname;
+        let table = document.getElementById("gradesTable");
+        table.innerHTML = "<tr><th>Subject</th><th>Grade</th><th>Status</th><th>Performance</th></tr>";
+        student.records.forEach(record => {
+          let row = table.insertRow();
+          row.insertCell(0).innerText = record.subject;
+          row.insertCell(1).innerText = record.grade;
+          row.insertCell(2).innerText = record.status;
+          row.insertCell(3).innerText = record.performance;
+        });
+      } else {
+        document.body.innerHTML = "<h2>No student data found. Please log in again.</h2>";
+      }
+    }
+
+    // ✅ Download as picture
+    function downloadReport() {
+      let card = document.getElementById("reportCard");
+      html2canvas(card, { scale: 2 }).then(canvas => {
+        let link = document.createElement("a");
+        link.download = student.fullname.replace(/\s+/g, "_") + "_report.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+
+    // ✅ Redirect to chess.html
+    function goToChess() {
+      window.location.href = "chess.html";
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
